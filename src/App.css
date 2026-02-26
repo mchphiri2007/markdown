@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #0f4c75;
+  min-height: 100vh;
+}
+
+.App {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.Sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: #1b262c;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.profile-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #00b4d8;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px rgba(0, 180, 216, 0.4);
+}
+
+.blog-name {
+  color: #bbe1fa;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.blog-bio {
+  color: #7e9bb5;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #ffffff18;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.post-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-nav-item {
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.post-nav-item:hover { background-color: #ffffff10; }
+.post-nav-item.active {
+  background-color: #00b4d820;
+  border-left: 3px solid #00b4d8;
+}
+
+.post-nav-title {
+  color: #bbe1fa;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.post-nav-date { color: #7e9bb5; font-size: 11px; }
+
+/* Main Content */
+.Content {
+  flex: 1;
+  padding: 40px 48px;
+  max-width: 780px;
+}
+
+.feed-title {
+  color: #bbe1fa;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.post-card {
+  background-color: #bbe1fa;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.post-card-title { color: #0f4c75; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.post-card-date { color: #5a7a95; font-size: 12px; margin-bottom: 10px; }
+.post-card-excerpt { color: #1b262c; font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+.read-more { color: #0077b6; font-size: 13px; font-weight: 600; }
+
+/* Post View */
+.back-btn {
+  background: none;
+  border: 1px solid #00b4d855;
+  color: #00b4d8;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 16px;
+  transition: all 0.2s;
+}
+.back-btn:hover { background-color: #00b4d815; }
+.post-date { color: #7e9bb5; font-size: 13px; margin-bottom: 24px; }
+
+/* Markdown */
+.Mark_taxt {
+  background-color: #bbe1fa;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.innerDiv { padding: 28px 32px; }
+
+.innerDiv h1, .innerDiv h2, .innerDiv h3 { color: #0f4c75; margin-bottom: 12px; margin-top: 20px; }
+.innerDiv h1 { font-size: 26px; border-bottom: 2px solid #0f4c7533; padding-bottom: 6px; }
+.innerDiv h2 { font-size: 20px; }
+.innerDiv h3 { font-size: 17px; }
+
+.innerDiv p { color: #1b262c; line-height: 1.8; margin-bottom: 12px; font-size: 15px; }
+.innerDiv ul, .innerDiv ol { padding-left: 24px; margin-bottom: 12px; color: #1b262c; }
+.innerDiv li { margin-bottom: 6px; line-height: 1.7; }
+.innerDiv a { color: #0077b6; text-decoration: underline; }
+
+.innerDiv blockquote {
+  border-left: 4px solid #00b4d8;
+  background: #e0f4fd;
+  padding: 10px 16px;
+  margin: 12px 0;
+  border-radius: 0 8px 8px 0;
+  color: #023e8a;
+  font-style: italic;
+}
+
+.innerDiv code { background: #0f4c7522; color: #0f4c75; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 14px; }
+.innerDiv pre { background: #1b262c; color: #bbe1fa; padding: 16px; border-radius: 8px; overflow-x: auto; margin-bottom: 14px; }
+.innerDiv pre code { background: none; color: #bbe1fa; padding: 0; }
+.innerDiv hr { border: none; border-top: 2px solid #0f4c7533; margin: 20px 0; }
+
+@media (max-width: 768px) {
+  .App { flex-direction: column; }
+  .Sidebar { width: 100%; height: auto; position: relative; }
+  .Content { padding: 24px 20px; }
+}
